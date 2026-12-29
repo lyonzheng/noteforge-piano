@@ -1,0 +1,101 @@
+/* NoteForge shared design system. Loaded after area-specific CSS.
+   Keep booking, payment and visualizer behavior in their existing modules. */
+:root {
+  --nf-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nf-ink: #24354b; --nf-muted: #52647a; --nf-navy: #233a5e;
+  --nf-primary: #245b94; --nf-primary-hover: #194675;
+  --nf-accent: #5b4bb1; --nf-accent-hover: #47388f;
+  --nf-page: #f5f7fb; --nf-surface: #fff; --nf-line: #d5deea;
+  --nf-radius: 12px; --nf-control-radius: 8px;
+  --nf-shadow: 0 3px 12px rgb(35 58 94 / 8%);
+  --nf-focus: #a86b0c; --nf-danger: #a52d38;
+  --nf-pending-bg: #fff3cf; --nf-pending-ink: #765100;
+  --nf-confirmed-bg: #dff4e7; --nf-confirmed-ink: #19623a;
+  --nf-completed-bg: #e1effa; --nf-completed-ink: #205a86;
+  --nf-cancelled-bg: #edf0f3; --nf-cancelled-ink: #4b5868;
+  --nf-declined-bg: #fde6e6; --nf-declined-ink: #922d36;
+}
+body:has(#main-content) { font-family: var(--nf-font); color: var(--nf-ink); background: var(--nf-page); }
+#main-content { flex: 1; min-width: 0; }
+.nf-skip-link { position: fixed; z-index: 1000; left: 1rem; top: 1rem; padding: .75rem 1rem; background: var(--nf-surface); color: var(--nf-navy); border-radius: var(--nf-control-radius); transform: translateY(-200%); }
+.nf-skip-link:focus { transform: none; }
+.navbar, body:has(#main-content) footer { background: var(--nf-navy); }
+.navbar .container { max-width: 1440px; gap: 1rem; }
+.nav-brand { flex-shrink: 0; }
+.nav-menu { gap: clamp(.65rem, 1.25vw, 1.25rem); flex-wrap: wrap; justify-content: flex-end; }
+.nav-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px; }
+.nav-menu a:not(.btn):hover { color: #d2e6ff; }
+.hero { background: linear-gradient(125deg, var(--nf-navy), var(--nf-accent)); }
+.hero h1 { line-height: 1.16; letter-spacing: -.025em; }
+.hero p { color: #fff; }
+.hero .info-message { color: #24354b; }
+.section-title, .card h3 { color: var(--nf-ink); }
+.card, .form-container, .process-grid li { border: 1px solid var(--nf-line); border-radius: var(--nf-radius); box-shadow: var(--nf-shadow); background-color: var(--nf-surface); }
+.card p, .help-text { color: var(--nf-muted); }
+.card .price { color: var(--nf-primary); }
+.card, .staff-panel, .admin-kpi { min-width: 0; overflow-wrap: anywhere; }
+.btn, .staff-main .btn, .visualizer-page .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: .65rem 1rem; border: 1px solid transparent;
+  border-radius: var(--nf-control-radius); font: inherit; font-weight: 650;
+  line-height: 1.3; text-align: center; text-decoration: none;
+}
+.btn-primary, .staff-main .btn-primary, .visualizer-page .button-primary, .mobile-booking-cta { background: var(--nf-primary); color: #fff; }
+.btn-primary:hover, .staff-main .btn-primary:hover, .visualizer-page .button-primary:hover, .nav-menu .btn-primary:hover { background: var(--nf-primary-hover); color: #fff; }
+.btn-secondary, .staff-main .btn-secondary, .visualizer-page .button-secondary { background: #edf2f8; border-color: var(--nf-line); color: var(--nf-navy); }
+.btn-secondary:hover, .staff-main .btn-secondary:hover, .visualizer-page .button-secondary:hover { background: #dfe9f5; color: var(--nf-navy); }
+.nav-menu .btn-secondary { background: #edf2f8; color: var(--nf-navy); }
+.nav-menu .btn-secondary:hover { background: #dfe9f5; color: var(--nf-navy); }
+.btn-danger, .staff-main .btn-danger { background: var(--nf-danger); color: #fff; }
+.btn-danger:hover, .staff-main .btn-danger:hover { background: #86232d; color: #fff; }
+.btn:disabled, .visualizer-page .button:disabled { cursor: not-allowed; opacity: .6; }
+:where(#main-content, .navbar, .staff-app, .visualizer-page) :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 3px; }
+.form-group :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea),
+.staff-form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea),
+.staff-filter :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select),
+.testimonial-form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea) {
+  border: 1px solid var(--nf-line); border-radius: var(--nf-control-radius); color: var(--nf-ink); background: var(--nf-surface); font: inherit; max-width: 100%;
+}
+.form-group :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select),
+.staff-form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select) { min-height: 44px; }
+:where(.form-group,.staff-form,.testimonial-form) :is(input[type=checkbox],input[type=radio]) { accent-color: var(--nf-primary); }
+:where(.form-group,.staff-form,.testimonial-form) [aria-invalid="true"] { border-color: var(--nf-danger); }
+.info-message,.warning-message,.success-message { border-radius: var(--nf-control-radius); }
+.info-message { background: #e9f1fb; color: #234c78; }
+.warning-message { background: var(--nf-pending-bg); color: var(--nf-pending-ink); }
+.success-message { background: var(--nf-confirmed-bg); color: var(--nf-confirmed-ink); }
+.error-message { color: var(--nf-danger); }
+.nf-status,.staff-app .staff-status { display: inline-flex; align-items: center; width: fit-content; border-radius: 999px; padding: .25rem .65rem; font-size: .8rem; font-weight: 700; line-height: 1.35; background: var(--nf-cancelled-bg); color: var(--nf-cancelled-ink); }
+.nf-status-pending,.staff-app .staff-status-pending,.nf-status-reserved,.staff-app .staff-status-reserved { background: var(--nf-pending-bg); color: var(--nf-pending-ink); }
+.nf-status-confirmed,.staff-app .staff-status-confirmed { background: var(--nf-confirmed-bg); color: var(--nf-confirmed-ink); }
+.nf-status-completed,.staff-app .staff-status-completed { background: var(--nf-completed-bg); color: var(--nf-completed-ink); }
+.nf-status-cancelled,.staff-app .staff-status-cancelled,.nf-status-skipped,.staff-app .staff-status-skipped { background: var(--nf-cancelled-bg); color: var(--nf-cancelled-ink); }
+.nf-status-declined,.staff-app .staff-status-declined { background: var(--nf-declined-bg); color: var(--nf-declined-ink); }
+.nf-action-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin-block: 1.5rem; }
+.nf-account-actions { margin-top: 0; }
+.nf-card-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; justify-content: space-between; margin-bottom: .75rem; }
+.nf-card-heading h3 { margin: 0; }
+.nf-booking-heading { text-align: center; margin-bottom: 1.5rem; }
+.nf-booking-heading h2 { margin-bottom: .65rem; }
+.nf-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.nf-detail-title { border-bottom: 1px solid var(--nf-line); padding-bottom: .75rem; margin-bottom: 1rem; }
+.nf-next-steps { margin: 1.5rem 0; }
+.nf-next-steps h3 { margin-bottom: .65rem; }
+.nf-next-steps .btn { margin-top: .75rem; }
+.staff-app { --staff-navy: var(--nf-navy); --staff-blue: var(--nf-primary); --staff-purple: var(--nf-accent); --staff-bg: var(--nf-page); --staff-text: var(--nf-ink); --staff-muted: var(--nf-muted); --staff-line: var(--nf-line); --staff-card: var(--nf-surface); --staff-radius: var(--nf-radius); --staff-shadow: var(--nf-shadow); }
+.staff-app .staff-table th { color: var(--nf-muted); background: var(--nf-page); }
+.staff-app .staff-table-wrap { max-width: 100%; overflow-x: auto; }
+.visualizer-page { font-family: var(--nf-font); --ink: var(--nf-ink); --muted: var(--nf-muted); --purple: var(--nf-accent); --purple-dark: var(--nf-accent-hover); --line: var(--nf-line); --page: var(--nf-page); }
+.visualizer-page .lesson-workspace,.visualizer-page .completion-card { border-radius: var(--nf-radius); box-shadow: var(--nf-shadow); }
+.visualizer-page .button-small { min-height: 37px; }
+/* Django's developer admin retains its native layout and dark-mode support. */
+body:has(#site-name) { --primary: var(--nf-primary); --secondary: var(--nf-navy); --header-bg: var(--nf-navy); --default-button-bg: var(--nf-primary); --default-button-hover-bg: var(--nf-primary-hover); }
+@media (max-width: 768px) {
+  .nav-menu { justify-content: flex-start; }
+  .nf-detail-grid { grid-template-columns: minmax(0,1fr); }
+  .nf-action-row > .btn { flex: 1 1 150px; }
+  .staff-form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-step, .btn, .nav-menu a, .staff-main .btn { animation: none; transition: none; }
+}
