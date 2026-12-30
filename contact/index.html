@@ -60,13 +60,24 @@
 <section class="container"><div class="form-container" id="trial">
 <h2>Request a Free Trial</h2>
 
-<p>A parent or guardian can email a few preferred days and times. NoteForge will follow up to confirm the lesson arrangements.</p>
-<p>Please keep student names and home addresses out of the initial message.</p>
-<a class="btn btn-primary" href="mailto:lyonzheng112@gmail.com?subject=Free%20piano%20trial%20request">Email a Trial Request</a>
-<p><a href="mailto:lyonzheng112@gmail.com">lyonzheng112@gmail.com</a></p>
+<p>Parents and guardians can use this form to request a trial or ask about lessons. NoteForge will reply by email.</p>
+<form action="https://formsubmit.co/lyonzheng112@gmail.com" method="post" id="lesson-inquiry">
+  <input type="hidden" name="_subject" value="New NoteForge Piano inquiry">
+  <div class="form-group"><label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+  <div class="form-group"><label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+  <div class="form-group"><label for="topic">What can we help with?</label>
+    <select id="topic" name="topic"><option>Free trial</option><option>Regular lessons</option><option>Other question</option></select></div>
+  <div class="form-group"><label for="message">Message</label>
+    <p id="message-help">For a trial, include a few days and times that work for you. Please leave out student names and home addresses.</p>
+    <textarea id="message" name="message" rows="5" maxlength="2000" aria-describedby="message-help" required></textarea></div>
+  <p>FormSubmit delivers your message to NoteForge. <a href="../privacy/">Privacy details</a></p>
+  <button type="submit" class="btn btn-primary">Send Message</button>
+</form>
 
 <h2 id="lessons">Questions about regular lessons</h2>
-<p><a href="mailto:lyonzheng112@gmail.com?subject=Piano%20lesson%20inquiry">Email NoteForge</a> to ask about lesson length, availability, or in-home arrangements.</p>
+<p>Use the <a href="#lesson-inquiry">contact form</a> to ask about lesson length, availability, or in-home arrangements.</p>
 
 </div></section>
 
