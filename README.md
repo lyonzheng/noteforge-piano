@@ -1,3 +1,3 @@
 # NoteForge Piano
 
-Static preview of the NoteForge Piano public website. GitHub Pages publishes this repository's main branch. The live NoteForge contact form handles lesson inquiries.
+Static NoteForge Piano website. GitHub Pages publishes the main branch. Visitors send lesson inquiries by email.
