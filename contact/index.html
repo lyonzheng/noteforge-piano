@@ -20,6 +20,7 @@
     
     <link rel="stylesheet" href="../static/css/design-system.css?v=20261212-1">
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+    <link rel="stylesheet" href="../static/css/studio.css">
 </head>
 <body>
     <a class="nf-skip-link" href="#main-content">Skip to main content</a>
@@ -36,8 +37,7 @@
                 </button>
                 <ul class="nav-menu" id="primary-navigation">
                     <li><a href="../">Home</a></li>
-                    <li><a href="../piano-lessons/">Piano Lessons</a></li>
-                    <li><a href="../lessons/">Lesson Options</a></li>
+                    <li><a href="../lessons/">Lessons</a></li>
                     <li><a href="../about/">About</a></li>
                     <li><a href="../testimonials/">Testimonials</a></li>
                     <li><a href="../contact/" aria-current="page">Contact</a></li>
@@ -59,20 +59,27 @@
 <section class="container"><div class="form-container" id="trial">
 <h2>Request a Free Trial</h2>
 
-<p>Parents and guardians can use this form to request a trial or ask about lessons. NoteForge will reply by email.</p>
+<p>Use this form to request a trial or ask about lessons. Lyon will use the contact details you provide to follow up and confirm arrangements.</p>
 <form action="https://formspree.io/f/xgaydjye" method="post" id="lesson-inquiry">
   <input type="hidden" name="subject" value="New NoteForge Piano inquiry">
   <div class="form-group"><label for="name">Your name</label>
     <input id="name" name="name" autocomplete="name" maxlength="100" required></div>
-  <div class="form-group"><label for="email">Your email</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+  <fieldset class="contact-methods" aria-describedby="contact-method-help">
+    <legend>How can we reach you?</legend>
+    <p id="contact-method-help">Enter a mobile number or an email address. One is enough.</p>
+    <div class="form-group"><label for="phone">Mobile number (preferred)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-method-help"></div>
+    <div class="form-group"><label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-method-help"></div>
+  </fieldset>
   <div class="form-group"><label for="topic">What can we help with?</label>
     <select id="topic" name="topic"><option>Free trial</option><option>Regular lessons</option><option>Other question</option></select></div>
   <div class="form-group"><label for="message">Message</label>
     <p id="message-help">For a trial, include a few days and times that work for you. Please leave out student names and home addresses.</p>
     <textarea id="message" name="message" rows="5" maxlength="2000" aria-describedby="message-help" required></textarea></div>
   <p>Formspree delivers your message to NoteForge. <a href="../privacy/">Privacy details</a></p>
-  <button type="submit" class="btn btn-primary">Send Message</button>
+  <button type="submit" class="btn btn-primary" disabled>Send Message</button>
+  <noscript><p>Enable JavaScript to send the form.</p></noscript>
 </form>
 
 <h2 id="lessons">Questions about regular lessons</h2>
@@ -97,8 +104,7 @@
                     <h3>Quick Links</h3>
                     <ul>
                         <li><a href="../">Home</a></li>
-                        <li><a href="../piano-lessons/">Piano Lessons</a></li>
-                        <li><a href="../lessons/">Lesson Options</a></li>
+                        <li><a href="../lessons/">Lessons</a></li>
                         <li><a href="../about/">About</a></li>
                         <li><a href="../testimonials/">Testimonials</a></li>
                         <li><a href="../privacy/">Privacy</a></li>
@@ -126,7 +132,7 @@
     
     
 
-    <script src="../static/js/main.js?v=20261212-1"></script>
+    <script src="../static/js/main.js?v=studio-1"></script>
     
 </body>
 </html>

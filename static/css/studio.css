@@ -1,0 +1,88 @@
+.studio-hero, .studio-instructor {
+    background: #f4eee2;
+    color: #233a36;
+}
+
+.studio-hero-layout, .studio-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 6vw, 5rem);
+    align-items: center;
+}
+
+.studio-hero-layout, .studio-section {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.studio-hero h1, .studio-section h2 {
+    font-family: Georgia, serif;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+}
+
+.studio-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    max-width: 15ch;
+    margin: .25rem 0 1rem;
+}
+
+.studio-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.studio-kicker {
+    font-size: .82rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+}
+
+.studio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    align-items: center;
+    margin-top: 1.25rem;
+}
+
+.studio-trial, .studio-cover {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border-radius: 1rem;
+    background: #fffaf1;
+    border: 1px solid #dfd5c4;
+}
+
+.studio-trial h2, .studio-cover h3 { margin-bottom: .65rem; }
+.studio-trial p:last-child { margin-bottom: 0; }
+
+.studio-rates { margin: .75rem 0 1rem; }
+.studio-rates > div {
+    display: flex;
+    justify-content: space-between;
+    padding: .45rem 0;
+    border-bottom: 1px solid var(--nf-line);
+}
+.studio-rates dd { font-weight: 700; }
+
+.studio-final {
+    background: #e4eee8;
+    color: #233a36;
+    text-align: center;
+}
+.studio-final .btn { margin-top: .75rem; }
+
+.contact-methods {
+    min-inline-size: 0;
+    border: 1px solid var(--nf-line);
+    border-radius: var(--nf-radius);
+    padding: .75rem 1rem 0;
+    margin: 0 0 1.25rem;
+}
+.contact-methods legend { padding-inline: .35rem; font-weight: 700; }
+.contact-methods > p { margin-bottom: .75rem; }
+
+@media (max-width: 720px) {
+    .studio-hero-layout, .studio-details { grid-template-columns: 1fr; }
+}

@@ -76,9 +76,30 @@ document.addEventListener('DOMContentLoaded', function() {
         errorTooltip.style.top = `${fieldBounds.bottom + window.scrollY + 8}px`;
         errorTooltip.classList.add('is-visible');
         field.setAttribute('aria-invalid', 'true');
-        field.setAttribute('aria-describedby', errorTooltip.id);
+        const descriptions = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+        descriptions.push(errorTooltip.id);
+        field.setAttribute('aria-describedby', [...new Set(descriptions)].join(' '));
         field.scrollIntoView({ behavior: 'smooth', block: 'center' });
         window.setTimeout(() => field.focus({ preventScroll: true }), 350);
+    }
+
+    const inquiry = document.getElementById('lesson-inquiry');
+    if (inquiry) {
+        const phone = inquiry.elements.namedItem('phone');
+        const email = inquiry.elements.namedItem('email');
+        const validateContactDetails = () => {
+            const hasPhone = phone.value.trim() !== '';
+            const hasEmail = email.value.trim() !== '';
+            phone.setCustomValidity(hasPhone || hasEmail ? '' : 'Enter a mobile number or an email address.');
+            if (phone.validity.valid) {
+                phone.removeAttribute('aria-invalid');
+                errorTooltip.classList.remove('is-visible');
+            }
+        };
+        phone.addEventListener('input', validateContactDetails);
+        email.addEventListener('input', validateContactDetails);
+        inquiry.addEventListener('submit', validateContactDetails);
+        inquiry.querySelector('button[type="submit"]').disabled = false;
     }
 
     document.querySelectorAll('form').forEach(form => {
