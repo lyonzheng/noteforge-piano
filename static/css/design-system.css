@@ -1,5 +1,5 @@
 /* NoteForge shared design system. Loaded after area-specific CSS.
-   Keep booking, payment and visualizer behavior in their existing modules. */
+   Keep booking and payment behavior in their existing modules. */
 :root {
   --nf-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --nf-ink: #24354b; --nf-muted: #52647a; --nf-navy: #233a5e;
@@ -34,22 +34,22 @@ body:has(#main-content) { font-family: var(--nf-font); color: var(--nf-ink); bac
 .card p, .help-text { color: var(--nf-muted); }
 .card .price { color: var(--nf-primary); }
 .card, .staff-panel, .admin-kpi { min-width: 0; overflow-wrap: anywhere; }
-.btn, .staff-main .btn, .visualizer-page .button {
+.btn, .staff-main .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   min-height: 44px; padding: .65rem 1rem; border: 1px solid transparent;
   border-radius: var(--nf-control-radius); font: inherit; font-weight: 650;
   line-height: 1.3; text-align: center; text-decoration: none;
 }
-.btn-primary, .staff-main .btn-primary, .visualizer-page .button-primary, .mobile-booking-cta { background: var(--nf-primary); color: #fff; }
-.btn-primary:hover, .staff-main .btn-primary:hover, .visualizer-page .button-primary:hover, .nav-menu .btn-primary:hover { background: var(--nf-primary-hover); color: #fff; }
-.btn-secondary, .staff-main .btn-secondary, .visualizer-page .button-secondary { background: #edf2f8; border-color: var(--nf-line); color: var(--nf-navy); }
-.btn-secondary:hover, .staff-main .btn-secondary:hover, .visualizer-page .button-secondary:hover { background: #dfe9f5; color: var(--nf-navy); }
+.btn-primary, .staff-main .btn-primary, .mobile-booking-cta { background: var(--nf-primary); color: #fff; }
+.btn-primary:hover, .staff-main .btn-primary:hover, .nav-menu .btn-primary:hover { background: var(--nf-primary-hover); color: #fff; }
+.btn-secondary, .staff-main .btn-secondary { background: #edf2f8; border-color: var(--nf-line); color: var(--nf-navy); }
+.btn-secondary:hover, .staff-main .btn-secondary:hover { background: #dfe9f5; color: var(--nf-navy); }
 .nav-menu .btn-secondary { background: #edf2f8; color: var(--nf-navy); }
 .nav-menu .btn-secondary:hover { background: #dfe9f5; color: var(--nf-navy); }
 .btn-danger, .staff-main .btn-danger { background: var(--nf-danger); color: #fff; }
 .btn-danger:hover, .staff-main .btn-danger:hover { background: #86232d; color: #fff; }
-.btn:disabled, .visualizer-page .button:disabled { cursor: not-allowed; opacity: .6; }
-:where(#main-content, .navbar, .staff-app, .visualizer-page) :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 3px; }
+.btn:disabled { cursor: not-allowed; opacity: .6; }
+:where(#main-content, .navbar, .staff-app) :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 3px; }
 .form-group :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea),
 .staff-form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea),
 .staff-filter :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select),
@@ -85,9 +85,6 @@ body:has(#main-content) { font-family: var(--nf-font); color: var(--nf-ink); bac
 .staff-app { --staff-navy: var(--nf-navy); --staff-blue: var(--nf-primary); --staff-purple: var(--nf-accent); --staff-bg: var(--nf-page); --staff-text: var(--nf-ink); --staff-muted: var(--nf-muted); --staff-line: var(--nf-line); --staff-card: var(--nf-surface); --staff-radius: var(--nf-radius); --staff-shadow: var(--nf-shadow); }
 .staff-app .staff-table th { color: var(--nf-muted); background: var(--nf-page); }
 .staff-app .staff-table-wrap { max-width: 100%; overflow-x: auto; }
-.visualizer-page { font-family: var(--nf-font); --ink: var(--nf-ink); --muted: var(--nf-muted); --purple: var(--nf-accent); --purple-dark: var(--nf-accent-hover); --line: var(--nf-line); --page: var(--nf-page); }
-.visualizer-page .lesson-workspace,.visualizer-page .completion-card { border-radius: var(--nf-radius); box-shadow: var(--nf-shadow); }
-.visualizer-page .button-small { min-height: 37px; }
 /* Django's developer admin retains its native layout and dark-mode support. */
 body:has(#site-name) { --primary: var(--nf-primary); --secondary: var(--nf-navy); --header-bg: var(--nf-navy); --default-button-bg: var(--nf-primary); --default-button-hover-bg: var(--nf-primary-hover); }
 @media (max-width: 768px) {
