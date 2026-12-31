@@ -86,3 +86,24 @@
 @media (max-width: 720px) {
     .studio-hero-layout, .studio-details { grid-template-columns: 1fr; }
 }
+
+#phone-contact[hidden], #email-contact .show-phone, #email-contact[open] .show-email {
+    display: none;
+}
+#email-contact[open] .show-phone { display: inline; }
+#email-contact { margin-bottom: 1rem; }
+#email-contact summary {
+    color: var(--nf-primary);
+    cursor: pointer;
+    font-weight: 650;
+    margin-bottom: .65rem;
+}
+.contact-field-error {
+    color: var(--nf-danger);
+    font-size: .95rem;
+    font-weight: 600;
+    margin: .35rem 0 0;
+    overflow-wrap: anywhere;
+}
+.contact-field-error:empty { margin: 0; }
+.contact-methods input[aria-invalid="true"] { border-color: var(--nf-danger); }

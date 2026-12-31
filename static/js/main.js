@@ -70,6 +70,15 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.appendChild(errorTooltip);
 
     function showFieldError(field, message) {
+        const inlineError = field.form?.id === 'lesson-inquiry' &&
+            document.getElementById(field.id + '-error');
+        if (inlineError) {
+            errorTooltip.classList.remove('is-visible');
+            field.setAttribute('aria-invalid', 'true');
+            inlineError.textContent = message;
+            field.focus();
+            return;
+        }
         const fieldBounds = field.getBoundingClientRect();
         errorTooltip.textContent = message;
         errorTooltip.style.left = `${Math.max(12, fieldBounds.left + window.scrollX)}px`;
@@ -87,18 +96,47 @@ document.addEventListener('DOMContentLoaded', function() {
     if (inquiry) {
         const phone = inquiry.elements.namedItem('phone');
         const email = inquiry.elements.namedItem('email');
-        const validateContactDetails = () => {
-            const hasPhone = phone.value.trim() !== '';
-            const hasEmail = email.value.trim() !== '';
-            phone.setCustomValidity(hasPhone || hasEmail ? '' : 'Enter a mobile number or an email address.');
-            if (phone.validity.valid) {
-                phone.removeAttribute('aria-invalid');
-                errorTooltip.classList.remove('is-visible');
+        const phoneGroup = document.getElementById('phone-contact');
+        const emailOption = document.getElementById('email-contact');
+
+        function syncContactMethod() {
+            const useEmail = emailOption.open;
+            phoneGroup.hidden = useEmail;
+            phone.disabled = useEmail;
+            phone.required = !useEmail;
+            email.disabled = !useEmail;
+            email.required = useEmail;
+
+            const inactiveField = useEmail ? phone : email;
+            inactiveField.removeAttribute('aria-invalid');
+            document.getElementById(inactiveField.id + '-error').textContent = '';
+        }
+
+        function validateContactMethod() {
+            syncContactMethod();
+            const field = emailOption.open ? email : phone;
+            field.setCustomValidity('');
+            if (field.validity.valueMissing || !field.value.trim()) {
+                field.setCustomValidity(field === phone ? 'Enter your mobile number.' : 'Enter your email address.');
+            } else if (field === phone && (!/^\+?[\d\s().-]+$/.test(phone.value.trim()) ||
+                       !/^\d{7,15}$/.test(phone.value.replace(/\D/g, '')))) {
+                phone.setCustomValidity('Enter a valid mobile number, including the area code.');
+            } else if (field.validity.typeMismatch) {
+                email.setCustomValidity('Enter an email address like name@example.com.');
             }
-        };
-        phone.addEventListener('input', validateContactDetails);
-        email.addEventListener('input', validateContactDetails);
-        inquiry.addEventListener('submit', validateContactDetails);
+        }
+
+        emailOption.addEventListener('toggle', syncContactMethod);
+        for (const field of [phone, email]) {
+            field.addEventListener('input', () => {
+                validateContactMethod();
+                if (field.hasAttribute('aria-invalid')) {
+                    document.getElementById(field.id + '-error').textContent = field.validationMessage;
+                }
+            });
+        }
+        inquiry.addEventListener('submit', validateContactMethod);
+        syncContactMethod();
         inquiry.querySelector('button[type="submit"]').disabled = false;
     }
 

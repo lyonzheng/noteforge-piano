@@ -20,7 +20,7 @@
     
     <link rel="stylesheet" href="../static/css/design-system.css?v=20261212-1">
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
-    <link rel="stylesheet" href="../static/css/studio.css">
+    <link rel="stylesheet" href="../static/css/studio.css?v=2">
 </head>
 <body>
     <a class="nf-skip-link" href="#main-content">Skip to main content</a>
@@ -66,11 +66,20 @@
     <input id="name" name="name" autocomplete="name" maxlength="100" required></div>
   <fieldset class="contact-methods" aria-describedby="contact-method-help">
     <legend>How can we reach you?</legend>
-    <p id="contact-method-help">Enter a mobile number or an email address. One is enough.</p>
-    <div class="form-group"><label for="phone">Mobile number (preferred)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-method-help"></div>
-    <div class="form-group"><label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-method-help"></div>
+    <p id="contact-method-help">Choose one way for us to reply.</p>
+    <div class="form-group" id="phone-contact">
+      <label for="phone">Mobile number (preferred)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="phone-error">
+      <p class="contact-field-error" id="phone-error" aria-live="polite"></p>
+    </div>
+    <details id="email-contact">
+      <summary><span class="show-email">Use email instead</span><span class="show-phone">Use mobile number instead</span></summary>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" disabled aria-describedby="email-error">
+        <p class="contact-field-error" id="email-error" aria-live="polite"></p>
+      </div>
+    </details>
   </fieldset>
   <div class="form-group"><label for="topic">What can we help with?</label>
     <select id="topic" name="topic"><option>Free trial</option><option>Regular lessons</option><option>Other question</option></select></div>
@@ -132,7 +141,7 @@
     
     
 
-    <script src="../static/js/main.js?v=studio-1"></script>
+    <script src="../static/js/main.js?v=studio-2"></script>
     
 </body>
 </html>
