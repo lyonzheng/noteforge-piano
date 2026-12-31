@@ -264,3 +264,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Copyright dates follow the visitor's current calendar year.
+(() => {
+    const refresh = () => document.querySelectorAll('[data-copyright-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh); else refresh();
+    window.addEventListener('focus', refresh);
+    setInterval(refresh, 60000);
+})();
